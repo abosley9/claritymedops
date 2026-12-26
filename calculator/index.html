@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referral &amp; Prior Auth Cost Calculator | Clarity Med Operations</title>
+<meta name="description" content="Free calculator: see what referrals and prior authorizations cost your practice each month in staff time and denied claims.">
+<link rel="canonical" href="https://claritymedops.com/calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clarity Med Operations">
+<meta property="og:title" content="What are referrals and prior auths costing your practice?">
+<meta property="og:description" content="Free 1-minute calculator from Clarity Med Operations. See the monthly cost in staff time and denied claims.">
+<meta property="og:url" content="https://claritymedops.com/calculator/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#fdfcfa;color:#1a2530}
+:root{--navy:#0f2235;--teal:#1a7f6e;--teal-light:#22a88f;--cream:#f7f4ef;--muted:#6b7c8d;--border:#dde4e0;--accent:#c8a96e}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;border-bottom:1px solid var(--border);background:#fdfcfa}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500;color:var(--navy);text-decoration:none}
+.nav-logo span{color:var(--teal)}
+.nav-back{font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.nav-back:hover{color:var(--teal)}
+main{max-width:1100px;margin:0 auto;padding:4rem 3rem 5rem}
+.eyebrow{font-size:0.72rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem}
+.eyebrow::before{content:'';display:block;width:2rem;height:1px;background:var(--teal)}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,4.5vw,3.6rem);font-weight:300;line-height:1.12;color:var(--navy);margin-bottom:1rem}
+h1 em{font-style:italic;color:var(--teal)}
+.lead{font-size:1rem;color:var(--muted);line-height:1.75;max-width:600px;font-weight:300;margin-bottom:3rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.panel{background:white;border:1px solid var(--border);padding:2.25rem 2rem;border-radius:2px}
+.panel h2{font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.75rem}
+.field{margin-bottom:1.75rem}
+.field:last-child{margin-bottom:0}
+.field-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:0.6rem}
+label{font-size:0.9rem;font-weight:500;color:var(--navy)}
+.val{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--teal);white-space:nowrap}
+.hint{font-size:0.75rem;color:var(--muted);margin-top:0.45rem;line-height:1.5;font-weight:300}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.results{background:var(--navy);color:white;border-color:var(--navy);position:sticky;top:1.5rem}
+.results h2{color:rgba(255,255,255,0.5)}
+.big{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,4.4rem);font-weight:300;line-height:1;margin-bottom:0.4rem}
+.big-label{font-size:0.85rem;color:rgba(255,255,255,0.6);margin-bottom:2rem}
+.rows{border-top:1px solid rgba(255,255,255,0.12)}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:0.95rem 0;border-bottom:1px solid rgba(255,255,255,0.12);font-size:0.88rem}
+.row span:first-child{color:rgba(255,255,255,0.65);font-weight:300}
+.row span:last-child{font-weight:500;white-space:nowrap}
+.yearly{margin-top:1.75rem;padding:1.25rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);font-size:0.9rem;line-height:1.6;color:rgba(255,255,255,0.75)}
+.yearly strong{color:var(--accent);font-weight:500;font-size:1.1rem}
+.btn{display:block;text-align:center;margin-top:1.75rem;background:var(--teal);color:white;padding:1rem 1.5rem;border-radius:2px;font-size:0.8rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none}
+.btn:hover{background:var(--teal-light)}
+.fine{font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:1rem;line-height:1.55}
+.next{margin-top:4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.next div{border-top:2px solid var(--teal);padding-top:1.25rem}
+.next h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--navy);margin-bottom:0.5rem}
+.next p{font-size:0.85rem;color:var(--muted);line-height:1.7;font-weight:300}
+footer{background:var(--navy);color:rgba(255,255,255,0.4);padding:2rem 3rem;font-size:0.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+@media(max-width:860px){
+  nav{padding:1rem 1.5rem}
+  main{padding:2.5rem 1.5rem 4rem}
+  .grid,.next{grid-template-columns:1fr}
+  .results{position:static}
+  footer{padding:2rem 1.5rem;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Clarity <span>Med</span> Operations</a>
+  <a href="/" class="nav-back">&larr; Back to site</a>
+</nav>
+
+<main>
+  <div class="eyebrow">Free calculator</div>
+  <h1>What are referrals and prior auths <em>costing your practice?</em></h1>
+  <p class="lead">Move the sliders to match your office. You'll see a rough monthly cost in staff time and claims lost to missing or late authorizations. It takes about a minute, and nothing you enter leaves your browser.</p>
+
+  <div class="grid">
+    <section class="panel" aria-label="Your practice">
+      <h2>Your practice</h2>
+      <div class="field">
+        <div class="field-top"><label for="items">Referrals + prior auths per month</label><span class="val" id="items-v"></span></div>
+        <input type="range" id="items" min="25" max="2000" step="25" value="300">
+        <p class="hint">Count everything your staff sends, tracks or chases in a month.</p>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="mins">Staff minutes per item</label><span class="val" id="mins-v"></span></div>
+        <input type="range" id="mins" min="5" max="90" step="5" value="25">
+        <p class="hint">Include portal work, faxing, phone calls, follow-up and rework.</p>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="wage">Staff cost per hour</label><span class="val" id="wage-v"></span></div>
+        <input type="range" id="wage" min="15" max="60" step="1" value="26">
+        <p class="hint">Hourly pay plus benefits and taxes. $24 to $30 is common for referral staff.</p>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="deny">Items denied or written off for auth problems</label><span class="val" id="deny-v"></span></div>
+        <input type="range" id="deny" min="0" max="20" step="0.5" value="3">
+        <p class="hint">Claims denied because an authorization was missing, late or expired.</p>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="claim">Average value of a denied claim</label><span class="val" id="claim-v"></span></div>
+        <input type="range" id="claim" min="50" max="2000" step="25" value="250">
+        <p class="hint">What your practice would have been paid for that visit, test or procedure.</p>
+      </div>
+    </section>
+
+    <section class="panel results" aria-live="polite" aria-label="Your estimate">
+      <h2>Your estimated monthly cost</h2>
+      <div class="big" id="total"></div>
+      <div class="big-label">per month</div>
+      <div class="rows">
+        <div class="row"><span>Staff hours on referrals &amp; auths</span><span id="hours"></span></div>
+        <div class="row"><span>That's this much of a full-time employee</span><span id="fte"></span></div>
+        <div class="row"><span>Staff time cost</span><span id="labor"></span></div>
+        <div class="row"><span>Revenue lost to auth denials</span><span id="lost"></span></div>
+      </div>
+      <div class="yearly">Over a year, that's about <strong id="year"></strong>.</div>
+      <a class="btn" id="cta" href="mailto:amanda@claritymedops.com?subject=Referral%20Workflow%20Checkup">Get a Referral Workflow Checkup</a>
+      <p class="fine">This is a rough estimate based only on the numbers you choose. It isn't a guarantee of savings or a quote. A full-time employee is counted as 173 hours a month.</p>
+    </section>
+  </div>
+
+  <div class="next">
+    <div><h3>Find the leaks</h3><p>Our Referral Workflow Checkup shows exactly where referrals and auths get stuck in your office, and gives you a written plan to fix it.</p></div>
+    <div><h3>Fix the setup</h3><p>We can set up your EHR's referral tracking and train your team, so nothing falls through the cracks again.</p></div>
+    <div><h3>Or hand it off</h3><p>If you'd rather not deal with it at all, our team handles referrals and prior authorizations for you, remotely.</p></div>
+  </div>
+</main>
+
+<footer>
+  <div>Clarity Med Operations LLC · West Virginia</div>
+  <a href="mailto:amanda@claritymedops.com">amanda@claritymedops.com</a>
+  <a href="/">claritymedops.com</a>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var ids=['items','mins','wage','deny','claim'];
+  function calc(){
+    var items=+$('items').value, mins=+$('mins').value, wage=+$('wage').value, deny=+$('deny').value, claim=+$('claim').value;
+    $('items-v').textContent=items.toLocaleString('en-US');
+    $('mins-v').textContent=mins+' min';
+    $('wage-v').textContent='$'+wage;
+    $('deny-v').textContent=deny+'%';
+    $('claim-v').textContent=money(claim);
+    var hours=items*mins/60, labor=hours*wage, lost=items*(deny/100)*claim, total=labor+lost;
+    $('hours').textContent=Math.round(hours).toLocaleString('en-US')+' hrs';
+    $('fte').textContent=Math.round(hours/173*100)+'%';
+    $('labor').textContent=money(labor);
+    $('lost').textContent=money(lost);
+    $('total').textContent=money(total);
+    $('year').textContent=money(total*12);
+    var body='Hi Amanda, I tried your calculator. My estimate was about '+money(total)+' a month ('+items+' referrals and auths). I\'d like to talk about a Referral Workflow Checkup.';
+    $('cta').href='mailto:amanda@claritymedops.com?subject='+encodeURIComponent('Referral Workflow Checkup')+'&body='+encodeURIComponent(body);
+  }
+  ids.forEach(function(id){$(id).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+</body>
+</html>
