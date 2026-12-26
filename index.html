@@ -12,7 +12,7 @@
 <meta property="og:description" content="Remote prior authorization, referral coordination and denial management for medical practices, led by Amanda Bosley, a nurse with 15+ years of experience. Based in West Virginia.">
 <meta property="og:url" content="https://claritymedops.com/">
 <meta property="og:image" content="https://claritymedops.com/images/amanda-bosley.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Clarity Med Operations", "url": "https://claritymedops.com/", "email": "amanda@claritymedops.com", "image": "https://claritymedops.com/images/amanda-bosley.jpg", "description": "Remote prior authorization, referral coordination and denial management for medical practices, led by Amanda Bosley, a nurse with 15+ years of experience. Based in West Virginia.", "areaServed": ["West Virginia", "Ohio", "United States"], "founder": {"@type": "Person", "name": "Amanda Bosley", "jobTitle": "Nurse, Founder"}, "knowsAbout": ["Prior authorization", "Referral coordination", "Denial management", "Medical scribing"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Clarity Med Operations", "url": "https://claritymedops.com/", "email": "amanda@claritymedops.com", "image": "https://claritymedops.com/images/amanda-bosley.jpg", "description": "Remote prior authorization, referral coordination and denial management for medical practices, led by Amanda Bosley, a nurse with 15+ years of experience. Based in West Virginia.", "areaServed": ["West Virginia", "Ohio", "United States"], "founder": {"@type": "Person", "name": "Amanda Bosley", "jobTitle": "Nurse, Founder"}, "knowsAbout": ["Prior authorization", "Referral coordination", "Denial management", "Medical scribing", "Referral workflow consulting", "EHR referral setup and training"]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -88,6 +88,23 @@ h2 em{font-style:italic;color:var(--teal)}
 .svc-title{font-size:0.9rem;font-weight:500;color:var(--navy);margin-bottom:0.75rem}
 .svc-desc{font-size:0.82rem;color:var(--muted);line-height:1.75;font-weight:300}
 
+/* CONSULTING */
+.consulting{background:var(--warm-white)}
+.consult-intro{font-size:0.95rem;color:var(--muted);max-width:600px;line-height:1.8;font-weight:300;margin-bottom:3rem}
+.consult-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.5rem}
+.consult-card{border:1px solid var(--border);padding:2.25rem 2rem;background:white;border-radius:2px}
+.consult-card.lead{background:var(--navy);border-color:var(--navy)}
+.consult-tag{font-size:0.68rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);margin-bottom:0.75rem}
+.consult-card.lead .consult-tag{color:var(--accent)}
+.consult-card h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--navy);line-height:1.2;margin-bottom:0.75rem}
+.consult-card.lead h3{color:white}
+.consult-card p{font-size:0.85rem;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:1.25rem}
+.consult-card.lead p{color:rgba(255,255,255,0.65)}
+.consult-card .price-features li{font-size:0.82rem}
+.consult-card.lead .price-features li{color:rgba(255,255,255,0.7)}
+.consult-card .btn-primary{margin-top:1.75rem}
+.consult-note{font-size:0.85rem;color:var(--muted);margin-top:2rem;font-style:italic}
+
 /* ABOUT */
 .about{background:var(--warm-white)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;margin-top:4rem}
@@ -160,7 +177,7 @@ footer a:hover{color:var(--teal-light)}
   .hero-right{padding:3rem 1.5rem}
   section{padding:4rem 1.5rem}
   .process{padding:4rem 1.5rem}
-  .about-grid,.services-grid,.pricing-grid,.process-steps{grid-template-columns:1fr}
+  .about-grid,.services-grid,.pricing-grid,.process-steps,.consult-grid{grid-template-columns:1fr}
   .trust-bar{padding:1.5rem;gap:1rem}
   footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}
   .cta-section{padding:4rem 1.5rem}
@@ -173,6 +190,7 @@ footer a:hover{color:var(--teal-light)}
   <a href="#" class="nav-logo">Clarity <span>Med</span> Operations</a>
   <div class="nav-links">
     <a href="#services">Services</a>
+    <a href="#consulting">Consulting</a>
     <a href="#about">About</a>
     <a href="#pricing">Pricing</a>
     <a href="/referral-desk/">The Referral Desk</a>
@@ -249,6 +267,50 @@ footer a:hover{color:var(--teal-light)}
     </div>
   </div>
   <p class="results-note">Client names withheld for confidentiality.</p>
+</section>
+
+<section id="consulting" class="consulting">
+  <div class="section-label">Consulting</div>
+  <h2>Want to keep the work in-house? <em>We'll help you fix the process.</em></h2>
+  <p class="consult-intro">Not every practice needs us to take over their referrals. Some just need a clear look at what's slowing things down, an EHR that's set up to track it, and a team that knows what to do next. That's what our consulting is for.</p>
+  <div class="consult-grid">
+    <div class="consult-card lead">
+      <div class="consult-tag">Start here</div>
+      <h3>Referral Workflow Checkup</h3>
+      <p>We review how referrals and prior authorizations move through your office today, find where they get stuck, and hand you a written plan to fix it.</p>
+      <ul class="price-features">
+        <li>Review of your current referral and PA process</li>
+        <li>Where items stall, get lost or get denied</li>
+        <li>A written, step-by-step improvement plan</li>
+        <li>A follow-up call to walk through it</li>
+        <li>Flat fee, quoted up front</li>
+      </ul>
+      <a href="mailto:amanda@claritymedops.com?subject=Referral Workflow Checkup" class="btn-primary">Ask About a Checkup</a>
+    </div>
+    <div class="consult-card">
+      <div class="consult-tag">Setup</div>
+      <h3>EHR Referral Setup &amp; Training</h3>
+      <p>Get your EHR's referral tools working for you, so your front desk can see every open referral and authorization in one place.</p>
+      <ul class="price-features">
+        <li>Referral statuses and tracking set up</li>
+        <li>Incoming and outgoing referral workflows</li>
+        <li>Hands-on training for your staff</li>
+        <li>Experience with eClinicalWorks and more</li>
+      </ul>
+    </div>
+    <div class="consult-card">
+      <div class="consult-tag">Training</div>
+      <h3>Staff Training &amp; SOPs</h3>
+      <p>Clear, written procedures your team can keep using long after we're done, plus training on the parts that trip people up.</p>
+      <ul class="price-features">
+        <li>Prior authorization basics and payer rules</li>
+        <li>Step-by-step referral and PA guides</li>
+        <li>Tracking logs and fax templates</li>
+        <li>Onboarding help for new staff</li>
+      </ul>
+    </div>
+  </div>
+  <p class="consult-note">Many practices start with a Checkup, then decide whether to run the plan themselves or have us handle it.</p>
 </section>
 
 <section id="about" class="about">
